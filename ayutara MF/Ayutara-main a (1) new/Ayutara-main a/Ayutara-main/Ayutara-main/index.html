@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical - Innovating Medicine</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons (Bootstrap Icons) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .hero-video-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: #0f172a;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      animation: ultraSlowZoom 180s infinite linear;
+    }
+
+    @keyframes ultraSlowZoom {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.90) 0%, rgba(15, 23, 42, 0.75) 100%);
+      z-index: 2;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #1070b9, #a0e7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .z-3 {
+      position: relative;
+      z-index: 3;
+      margin-top: 80px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-video-section h1 {
+        font-size: 2.5rem;
+      }
+
+
+    }
+
+    /* PRELOADER – Logo only with pulse animation */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg,
+          rgb(101, 139, 201) 0%,
+          /* strong blue left */
+          rgb(162, 191, 237) 35%,
+          /* fade quickly */
+          rgb(178, 236, 216) 75%,
+          /* fade in green right */
+          rgb(136, 219, 192) 100%
+          /* strong green right */
+        );
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      width: 255px;
+      height: auto;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(0.92);
+        opacity: 0.75;
+      }
+    }
+
+    /* ======================================================
+   SAFE ANIMATION + PARALLAX LAYER (ADD-ONLY)
+====================================================== */
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* ----------------------
+   PAGE LOAD
+----------------------- */
+    body {
+      animation: pageFade 0.6s ease forwards;
+    }
+
+    @keyframes pageFade {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ----------------------
+   NAVBAR ENTER
+----------------------- */
+    .navbar {
+      animation: navDrop 0.5s ease forwards;
+    }
+
+    @keyframes navDrop {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ----------------------
+   HERO TEXT REVEAL
+----------------------- */
+    .hero-video-section h1,
+    .hero-video-section p,
+    .hero-video-section .badge,
+    .hero-video-section .btn {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: heroReveal 0.8s ease forwards;
+    }
+
+    .hero-video-section .badge {
+      animation-delay: 0.15s;
+    }
+
+    .hero-video-section h1 {
+      animation-delay: 0.3s;
+    }
+
+    .hero-video-section p {
+      animation-delay: 0.45s;
+    }
+
+    .hero-video-section .btn {
+      animation-delay: 0.6s;
+    }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ----------------------
+   UNIVERSAL SCROLL REVEAL
+----------------------- */
+    section,
+    .feature-card,
+    .tech-card,
+    .pipeline-item,
+    .about-image img,
+    .hero-image img {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* ----------------------
+   CARD MICRO MOTION
+----------------------- */
+    @media (hover: hover) {
+
+      .feature-card:hover,
+      .tech-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .pipeline-item:hover {
+        transform: translateX(6px);
+      }
+    }
+
+    /* ----------------------
+   CTA SCALE IN
+----------------------- */
+    .cta {
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .cta.reveal {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ----------------------
+   PARALLAX BASE (SAFE)
+----------------------- */
+    [data-parallax] {
+      will-change: transform;
+    }
+
+    /* ----------------------
+   MOBILE TUNING
+----------------------- */
+    @media (max-width: 768px) {
+
+      section,
+      .feature-card,
+      .tech-card,
+      .pipeline-item {
+        transform: translateY(20px);
+      }
+    }
+
+    /* Technology Precision Section */
+    .technology-precision {
+      background: #f8fbfd;
+    }
+
+    /* Top cards */
+    .precision-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .precision-card h5 {
+      font-weight: 600;
+      margin-top: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .precision-card p {
+      color: #6c757d;
+    }
+
+    /* Icon circle (matches image) */
+    .precision-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4aa3df, #7bdcb5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.6rem;
+    }
+
+    /* Statistics */
+    .precision-stats p {
+      margin-bottom: 0.5rem;
+    }
+
+    /* =========================================
+   PRECISION CARD – UNIVERSAL HOVER BEHAVIOR
+========================================= */
+
+    /* Base transition */
+    .precision-card {
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+      cursor: pointer;
+    }
+
+    /* -------------------------
+   DESKTOP HOVER
+-------------------------- */
+    @media (hover: hover) {
+      .precision-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbfd 100%);
+      }
+
+      .precision-card:hover .precision-icon {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 6px rgba(74, 163, 223, 0.18);
+      }
+    }
+
+    /* -------------------------
+   MOBILE / TABLET DEFAULT HOVER
+-------------------------- */
+    @media (hover: none) {
+
+      /* Cards look hovered by default */
+      .precision-card {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbfd 100%);
+        animation: floatCard 4.5s ease-in-out infinite;
+      }
+
+      .precision-icon {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 6px rgba(74, 163, 223, 0.18);
+      }
+    }
+
+    /* -------------------------
+   FLOATING MOTION (MOBILE)
+-------------------------- */
+    @keyframes floatCard {
+
+      0%,
+      100% {
+        transform: translateY(-8px);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+
+    /* =====================================
+   ABOUT – SIMPLE & ELEGANT
+===================================== */
+
+    .about-elegant {
+      min-height: 100vh;
+      padding: 120px 0;
+      background: #f8fbfd;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Image */
+    .about-image-elegant img {
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .about-image-elegant img:hover {
+      transform: scale(1.03) translateY(-5px);
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Content */
+    .about-content-elegant h2 {
+      font-size: clamp(2.2rem, 3vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+    }
+
+    .about-content-elegant p {
+      line-height: 1.8;
+      color: #475569;
+      margin-bottom: 1rem;
+      max-width: 520px;
+    }
+
+
+
+    /* Subtle animation (very soft) */
+    .about-image-elegant,
+    .about-content-elegant {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .about-elegant.reveal .about-image-elegant,
+    .about-elegant.reveal .about-content-elegant {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {}
+  </style>
+
+  <style>
+    /* Redesigned About Section Styles */
+    .about-ref-section {
+      padding: 100px 0;
+      background: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .section-title-ref {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #0d1b3e;
+      margin-bottom: 2rem;
+    }
+
+    .description-ref {
+      font-size: 1.1rem;
+      color: #4b5563;
+      line-height: 1.8;
+      max-width: 550px;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-orange {
+      background-color: #f97316;
+      color: #ffffff;
+      border: none;
+      padding: 12px 35px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-orange:hover {
+      background-color: #ea580c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+      color: #ffffff;
+    }
+
+    /* Single Image Styling */
+    .about-image-single {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .about-image-single:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Decorative Path */
+    .decorative-path {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+
+    @media (max-width: 991px) {
+      .section-title-ref {
+        font-size: 2.8rem;
+        text-align: center;
+      }
+
+      .description-ref {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-orange {
+        display: block;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .about-image-single {
+        margin-top: 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER – Only logo with pulse -->
+  <div id="preloader">
+    <img src="ayutara final (1).png" alt="Medical" class="loader-logo">
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <!-- Logo and Brand -->
+      <a class="navbar-brand" style="gap: 16px;" href="index.html">
+        <div class="logo-icon">
+          <img src="ayutara final (1).png" alt="Medical Logo" style="width:100px; height:70px; border-radius: 50px;">
+        </div>
+      </a>
+
+      <!-- Mobile Toggle Button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <!-- Navigation Items -->
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ms-auto">
+          <!-- Home -->
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <!-- About -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="" id="aboutDropdown" role="button" data-bs-toggle="dropdown">
+              About
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="leadership.html">Leadership</a></li>
+            </ul>
+          </li>
+
+          <!-- Tech – active because we are on tech-overview -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" id="techDropdown" role="button" data-bs-toggle="dropdown">
+              Technology
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item active" href="tech-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="publications.html">Publications</a></li>
+              <li><a class="dropdown-item" href="pipeline.overview.html">Pipeline</a></li>
+              <li><a class="dropdown-item" href="publications.html#milestones">Milestones</a></li>
+            </ul>
+          </li>
+
+          <!-- Clinical Trials -->
+          <li class="nav-item">
+            <a class="nav-link" href="clinical-trials.overview.html">Clinical Process</a>
+          </li>
+
+          <!-- Investors -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="investorsDropdown" role="button" data-bs-toggle="dropdown">
+              Investors
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="press.html">Press</a></li>
+              <li><a class="dropdown-item" href="events.html">Events</a></li>
+              <li><a class="dropdown-item" href="presentations.html">Presentations</a></li>
+              <li><a class="dropdown-item" href="crowdsourcing.html">Crowd Sourcing</a></li>
+              <li><a class="dropdown-item" href="investor-contacts.html">Investor Contacts</a></li>
+              <li><a class="dropdown-item" href="email-alerts.html">Email Alerts</a></li>
+              <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+            </ul>
+          </li>
+
+          <!-- Contact -->
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- HERO SECTION WITH ULTRA-SLOW VIDEO + AYUTARA CONTENT -->
+  <section class="hero-video-section position-relative overflow-hidden">
+    <!-- Background Video -->
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="20251103_0631_Remix Video_remix_01k93kq2mbfw69yceb5vdfhkxh.mp4" type="video/mp4">
+
+    </video>
+
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Content -->
+    <div class="container position-relative z-3 text-center text-white px-4 py-5" data-aos="fade-up">
+      <span class="badge bg-white text-dark fw-semibold d-inline-block mb-3 px-4 py-2 rounded-pill">
+        Pioneering Precision Cancer Theranostics
+      </span>
+
+      <h1 class="display-3 fw-bold mb-4">
+        Medical: <span class="gradient-text">Redefining Precision Oncology</span>
+      </h1>
+
+      <p class="lead mb-5 opacity-90" style="max-width: 800px; margin: 0 auto;">
+        Medical Therapeutics is a discovery-stage radiopharmaceutical biotechnology company advancing
+        next-generation cancer theranostics through the integrated development of targeted
+        radiopharmaceutical therapies and companion diagnostics.
+      </p>
+
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="tech-overview.html" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">Our Science</a>
+        <a href="pipeline.overview.html" class="btn btn-light btn-lg px-5 py-3 rounded-pill text-primary">View
+          Pipeline</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Redesigned About Section - Reference Style -->
+  <section class="about-ref-section" id="about-medical">
+    <div class="container position-relative">
+      <!-- Decorative Dotted Line & Paper Plane -->
+      <div class="decorative-path d-none d-lg-block">
+        <svg viewBox="0 0 1000 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path id="plane-path" d="M50,350 Q250,380 400,200 T850,50" stroke="#CBD5E1" stroke-width="2"
+            stroke-dasharray="8 8" />
+          <g>
+            <path d="M410,195 L425,200 L415,210 Z" fill="#94A3B8">
+              <animateMotion dur="10s" repeatCount="indefinite">
+                <mpath href="#plane-path" />
+              </animateMotion>
+            </path>
+          </g>
+        </svg>
+      </div>
+
+      <div class="row align-items-center g-5">
+        <!-- Content Column (Left) -->
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="about-content-ref">
+            <h2 class="section-title-ref">About Medical</h2>
+            <p class="description-ref">
+              Medical Therapeutics is a discovery-stage radiopharmaceutical biotechnology company
+              developing targeted solutions for precision cancer theranostics, combining therapy
+              with advanced diagnostic insight.
+            </p>
+            <p class="description-ref">
+              Through innovative ligand engineering, chelator chemistry, and precise radiation
+              delivery, Medical works to improve tumor targeting, reduce off-target toxicity, and
+              support scalable clinical development.
+            </p>
+            <a href="about-overview.html#story-badge" class="btn btn-outline-primary">
+              Our Story
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <img src="img/homepage1.png" alt="Medical Research" class="img-fluid about-image-single">
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-image mb-5 mb-lg-0">
+          <img src="img/homepage2.jpeg" alt="Medical Research" class="img-fluid">
+        </div>
+        <div class="col-lg-6 hero-content">
+          <h2>Pioneering Precision Cancer Theranostics</h2>
+
+          <p>
+            We design precision alpha and beta radiopharmaceuticals alongside copper-based diagnostic
+            imaging agents to selectively target and destroy cancer cells while minimizing exposure to
+            healthy tissue. Our programs are initially focused on prostate cancer and solid tumors,
+            with platform scalability across multiple oncology indications.
+          </p>
+
+          <div>
+            <a href="#ourpipeline" class="btn btn-outline-primary">View Pipeline</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <!-- Technology That Drives Precision Oncology -->
+  <section class="technology-precision py-5">
+    <div class="container text-center">
+
+      <h2 class="fw-bold mb-2">
+        Technology That Drives Precision Oncology
+      </h2>
+
+      <p class="text-muted mb-3">
+        Cutting-edge platforms powering next-generation radiopharmaceuticals
+      </p>
+
+      <p class="mx-auto mb-5" style="max-width: 820px;">
+        Medical integrates advanced computational, chemical, and biological technologies
+        to <strong>design</strong>, <strong>validate</strong>, and <strong>translate
+          precision radiotheranostics for oncology.</strong>
+      </p>
+
+      <!-- Top Cards -->
+      <div class="row g-4 justify-content-center">
+
+        <div class="col-md-4">
+          <div class="precision-card h-100">
+            <div class="precision-icon">
+              <i class="bi bi-diagram-3"></i>
+            </div>
+            <h5>AI-Driven Molecular Design</h5>
+            <p>
+              In-silico docking, ADMET modeling, and structure <strong>optimization</strong> to accelerate
+              ligand discovery and target engagement.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="precision-card h-100">
+            <div class="precision-icon">
+              <i class="bi bi-bullseye"></i>
+            </div>
+            <h5>Advanced Dosimetry & Imaging</h5>
+            <p>
+              Preclinical SPECT/PET imaging and biodistribution analysis
+              for accurate dose estimation and tumor targeting.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="precision-card h-100">
+            <div class="precision-icon">
+              <i class="bi bi-bezier"></i>
+            </div>
+            <h5>Radiochemistry & Automation</h5>
+            <p>
+              Automated <strong> radiolabeling workflows </strong> for <strong> Actinium-225 </strong> and
+              <strong>Copper-64 </strong> with GMP-aligned protocols.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Section -->
+  <section class="technology">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Technology Platform</h2>
+        <p>
+          Leveraging advanced ligand engineering, optimized chelator chemistry, and precision
+          radiation delivery to overcome key limitations of current radiopharmaceuticals.
+        </p>
+
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="tech-card">
+            <div class="tech-icon">
+              <i class="bi bi-capsule"></i>
+            </div>
+            <h4>Precision Radiopharmaceutical Platform</h4>
+
+            <p>
+              Medical’s platform integrates rational molecular design with alpha and beta
+              radiopharmaceutical payloads to achieve sustained tumor retention and controlled
+              biodistribution.
+            </p>
+
+            <p>
+              Our approach addresses tumor targeting, radioactive stability, and clinical scalability
+              across multiple oncology indications.
+            </p>
+
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tech-card">
+            <div class="tech-icon">
+              <i class="bi bi-graph-up"></i>
+            </div>
+            <h4>Theranostic Integration</h4>
+
+            <p>
+              We pair targeted radiopharmaceutical therapies with copper-based diagnostic imaging
+              agents to enable patient selection, treatment monitoring, and translational precision.
+            </p>
+
+            <p>
+              This integrated theranostic strategy aligns scientific innovation with regulatory and
+              clinical requirements.
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline Section -->
+  <section class="pipeline" id="ourpipeline">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Pipeline</h2>
+        <p>
+          A focused radiopharmaceutical pipeline advancing targeted oncology programs across discovery, preclinical
+          development, and early clinical readiness.
+        </p>
+
+      </div>
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="pipeline-item">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h4 class="mb-0">ATX-101 </h4>
+              <span class="phase-badge"> Pre-IND Underway</span>
+            </div>
+            <p class="mb-2"><strong>Indication:</strong>Metastatic Castration-Resistant Prostate Cancer (mCRPC) and
+              PSMA-positive solid tumors</p>
+            <p class="mb-2"><strong>Mechanism:</strong> PSMA-targeted radiopharmaceutical therapy</p>
+            <p class="mb-0"> ATX-101 is a targeted radiopharmaceutical designed to attach to PSMA-expressing cancer
+              cells. It delivers therapeutic radiation directly to tumors, helping reduce damage to healthy tissue while
+              improving treatment accuracy.</p>
+          </div>
+
+          <div class="pipeline-item">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h4 class="mb-0">ATX-202</h4>
+              <span class="phase-badge">Optimization</span>
+            </div>
+            <p class="mb-2"><strong>Indication:</strong> Pancreatic cancer and other FAP-high solid tumors</p>
+            <p class="mb-2"><strong>Mechanism:</strong> FAP-targeted radiopharmaceutical therapy</p>
+            <p class="mb-0"> ATX-202 focuses on tumors with high FAP expression within the tumor environment. The
+              program aims to improve tumor targeting and treatment effectiveness by concentrating therapy where it is
+              needed most.</p>
+          </div>
+
+          <div class="pipeline-item">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h4 class="mb-0">ATX-303</h4>
+              <span class="phase-badge">Discovery / Platform Build</span>
+            </div>
+            <p class="mb-2"><strong>Indication:</strong> Broad solid tumors</p>
+            <p class="mb-2"><strong>Mechanism:</strong> Modular radiopharmaceutical platform</p>
+            <p class="mb-0">ATX-303 is a discovery-stage platform program built to support multiple cancer types. The
+              modular design allows flexibility in therapeutic development, helping expand future treatment options
+              across solid tumors.</p>
+          </div>
+
+          <div class="pipeline-item">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h4 class="mb-0">ATX-D101</h4>
+              <span class="phase-badge"> Preclinical</span>
+            </div>
+            <p class="mb-2"><strong>Indication:</strong> Patient selection and treatment monitoring</p>
+            <p class="mb-2"><strong>Mechanism:</strong> PSMA PET diagnostic imaging</p>
+            <p class="mb-0"> ATX-D101 is a diagnostic imaging program used to identify suitable patients and track
+              treatment response. It supports precision care by helping clinicians make informed therapy decisions.</p>
+          </div>
+
+          <div class="pipeline-item">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h4 class="mb-0">ATX-D202</h4>
+              <span class="phase-badge"> Preclinical</span>
+            </div>
+            <p class="mb-2"><strong>Indication:</strong> Patient selection for FAP-targeted therapies</p>
+            <p class="mb-2"><strong>Mechanism:</strong> FAP PET diagnostic imaging</p>
+            <p class="mb-0"> ATX-D202 is a diagnostic program designed to detect FAP expression in tumors. It helps
+              guide treatment planning by identifying patients who may benefit from FAP-targeted radiopharmaceutical
+              therapies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <h2>Partner With Us to Advance Patient Care</h2>
+      <p>
+        Medical is an SEC-compliant, investor-accessible radiopharmaceutical company built under
+        Regulation CF and Regulation A+, enabling broad participation in advancing precision
+        oncology from discovery to clinical impact.
+      </p>
+
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="contact.html" class="btn btn-light">Get In Touch</a>
+        <a href="investor-contacts.html" class="btn btn-light">Investor Relations</a>
+      </div>
+    </div>
+  </section>
+  <!-- footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0">
+          <div class="footer-logo" style="gap: 16px;">
+            <div class="logo-icon">
+              <img src="ayutara final (1) b.png" alt="Medical Logo" style="width:400%; height:250%;">
+            </div>
+
+          </div>
+          <p class="footer-about">Medical Therapeutics is dedicated to developing novel, oral small-molecule therapies
+            for chronic inflammatory diseases with significant unmet medical needs.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-light btn-sm mt-3"
+              onclick="location.href='email-alerts.html#subscribe'">
+              Subscribe
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+          <h5 class="footer-heading">Company</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-overview.html">About</a></li>
+            <li><a href="tech-overview.html">Technology</a></li>
+            <li><a href="clinical-trials.overview.html">Clinical Process</a></li>
+            <li><a href="investor-contacts.html">Investors</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+          <h5 class="footer-heading">Technology</h5>
+          <ul class="footer-links">
+            <li><a href="tech-overview.html">Overview</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="pipeline.overview.html">Pipeline</a></li>
+            <li><a href="publications.html#milestones">Milestones</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="footer-heading">Investors</h5>
+          <ul class="footer-links">
+            <li><a href="press.html">Press</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="presentations.html">Presentations</a></li>
+            <li><a href="crowdsourcing.html">crowd sourcing</a></li>
+            <li><a href="investor-contacts.html">Investor contact</a></li>
+            <li><a href="email-alerts.html">email alerts</a></li>
+            <li><a href="faqs.html">Faqs</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="footer-heading">Corporate Office</h5>
+
+          <p class="mb-1">
+            <strong>Medical Therapeutics, Inc.</strong>
+          </p>
+
+          <p class="mb-2">
+            7150 Holland Dr<br>
+            Frisco, TX 75035<br>
+            USA
+          </p>
+
+          <p class="mb-1">
+            <i class="bi bi-envelope"></i>
+            <a href="mailto:info@medical.com" style="text-decoration: none; color: ivory;">info@medical.com</a>
+          </p>
+
+          <p class="mb-0">
+            <i class="bi bi-briefcase"></i>
+            <a href="mailto:admin@medical.com" style="text-decoration: none; color: ivory;">admin@medical.com</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Medical Therapeutics. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    // Preloader hide
+    window.addEventListener('load', function () {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+        setTimeout(() => preloader.remove(), 600);
+      }, 200);
+    });
+  </script>
+  <script>
+    /* =====================================
+       SCROLL REVEAL
+    ===================================== */
+    const revealElements = document.querySelectorAll(
+      'section, .feature-card, .tech-card, .pipeline-item, .about-image img, .hero-image img, .cta'
+    );
+
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    );
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    /* =====================================
+       PARALLAX (LIGHTWEIGHT)
+    ===================================== */
+    const parallaxItems = [
+      { el: document.querySelector('.hero-video'), speed: 0.15 },
+      { el: document.querySelector('.about-image img'), speed: 0.25 },
+      { el: document.querySelector('.hero-image img'), speed: 0.25 }
+    ];
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+
+      parallaxItems.forEach(item => {
+        if (!item.el) return;
+        item.el.style.transform = `translateY(${scrollY * item.speed}px)`;
+      });
+    }, { passive: true });
+  </script>
+
+
+</body>
+
+</html>

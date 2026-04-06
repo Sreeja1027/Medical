@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ayutara - Innovating Medicine</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Icons (Bootstrap Icons) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        :root {
+            /* Medical theme */
+            --ink-900: #0B2F4A;
+            /* deep medical blue */
+            --ink-800: #11486F;
+            /* dark blue */
+            --ink-700: #1E5F91;
+            /* mid blue */
+            --ink-600: #2563EB;
+            /* action blue */
+            --ink-500: #3B82F6;
+            /* accent blue */
+            --sky-100: #F3F8FF;
+            /* very light blue */
+            --sky-200: #E9F2FF;
+            /* section tint */
+            --sky-300: #DCEBFF;
+            /* soft border */
+            --text-700: #1E2A38;
+            /* headings */
+            --text-500: #4F5E6C;
+            /* body */
+            --white: #ffffff;
+
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --shadow-sm: 0 6px 18px rgba(17, 72, 111, 0.08);
+            --shadow-md: 0 14px 32px rgba(17, 72, 111, 0.12);
+        }
+
+        /* Reset / base */
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0
+        }
+
+        body {
+            color: var(--text-700);
+            background: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+
+
+
+        /* Utilities */
+        .badge-soft {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--sky-200);
+            color: var(--ink-800);
+            border: 1px solid var(--sky-300);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-weight: 700;
+            font-size: .9rem;
+        }
+
+        .btn-pill {
+            border-radius: 999px;
+            padding: 12px 22px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .btn-primary-med {
+            background: var(--ink-600);
+            border: 1px solid var(--ink-600);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary-med:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8
+        }
+
+        .btn-outline-med {
+            background: transparent;
+            border: 1px solid var(--ink-600);
+            color: var(--ink-600);
+        }
+
+        .btn-outline-med:hover {
+            background: var(--ink-600);
+            color: var(--white)
+        }
+
+        /* Motion (accessibility friendly) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s ease, transform .7s ease
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: none
+        }
+
+        .delay-1 {
+            transition-delay: .1s
+        }
+
+        .delay-2 {
+            transition-delay: .2s
+        }
+
+        .delay-3 {
+            transition-delay: .3s
+        }
+
+        @keyframes floatY {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-8px)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important
+            }
+        }
+
+        /* ---------------- HERO (clinical, left layout) ---------------- */
+        .hero {
+            position: relative;
+            background:
+                radial-gradient(600px 360px at 10% -10%, rgba(37, 99, 235, .12), transparent 60%),
+                linear-gradient(180deg, var(--sky-100), var(--white));
+            padding: clamp(64px, 8vw, 110px) 0;
+        }
+
+        .hero .grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: clamp(24px, 4vw, 48px);
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        @media (max-width: 992px) {
+            .hero .grid {
+                grid-template-columns: 1fr;
+                text-align: center
+            }
+        }
+
+        .hero h1 {
+            font-weight: 900;
+            font-size: clamp(2.2rem, 5.4vw, 3.6rem);
+            line-height: 1.06;
+            margin: 10px 0 8px;
+            color: var(--ink-900);
+        }
+
+        .hero p.lead {
+            color: var(--text-500);
+            line-height: 1.7;
+            max-width: 60ch;
+        }
+
+        .hero .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px
+        }
+
+        @media (max-width: 992px) {
+            .hero .cta-row {
+                justify-content: center
+            }
+        }
+
+        .hero .visual {
+            position: relative;
+            padding: 18px;
+        }
+
+        .doc-card {
+            border-radius: var(--radius-lg);
+            background: var(--white);
+            border: 1px solid var(--sky-300);
+            box-shadow: var(--shadow-md);
+            padding: 18px;
+        }
+
+        .doc-lanes .lane {
+            height: 38px;
+            border-radius: 12px;
+            background: var(--sky-200);
+            border: 1px solid var(--sky-300);
+            margin-bottom: 12px;
+        }
+
+        .doc-lanes .lane.accent {
+            background: linear-gradient(90deg, #eaf3ff, #dcecff);
+            border-color: #cfe3ff;
+        }
+
+        .fly-badge {
+            position: absolute;
+            right: -6px;
+            top: -10px;
+            background: var(--ink-600);
+            color: var(--white);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-weight: 800;
+            font-size: .85rem;
+            box-shadow: var(--shadow-md);
+            animation: floatY 3s ease-in-out infinite alternate;
+        }
+
+        /* ---------------- TRUST STRIP ---------------- */
+        .trust {
+            padding: 18px 0;
+            border-top: 1px solid var(--sky-300);
+            border-bottom: 1px solid var(--sky-300);
+            background: var(--white);
+        }
+
+        .trust .item {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-500);
+            font-weight: 700;
+        }
+
+        /* ---------------- ABOUT (split with metrics) ---------------- */
+        .about {
+            padding: clamp(64px, 8vw, 100px) 0;
+            background: var(--white);
+        }
+
+        .about h2 {
+            font-weight: 900;
+            color: var(--ink-900)
+        }
+
+        .about p {
+            color: var(--text-500)
+        }
+
+        .metric-card {
+            border-radius: var(--radius-md);
+            background: var(--sky-200);
+            border: 1px solid var(--sky-300);
+            padding: 18px;
+            height: 100%;
+            transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .metric {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: var(--ink-800);
+        }
+
+        .metric .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--ink-600);
+            margin-top: 7px;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+        }
+
+        /* ---------------- FOCUS (cards grid, new layout) ---------------- */
+        .focus {
+            background: linear-gradient(180deg, var(--sky-100), var(--white));
+            padding: clamp(64px, 8vw, 100px) 0;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 28px
+        }
+
+        .section-head h3 {
+            font-weight: 900;
+            color: var(--ink-900)
+        }
+
+        .section-head p {
+            color: var(--text-500);
+            max-width: 680px;
+            margin: 8px auto 0
+        }
+
+        .focus-card {
+            background: var(--white);
+            border: 1px solid var(--sky-300);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
+            height: 100%;
+            transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.45s ease;
+        }
+
+        .focus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+            border-color: #c6defe
+        }
+
+        .focus-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #e9f2ff;
+            border: 1px solid #cfe3ff;
+            color: var(--ink-700);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        /* ---------------- ADVISORS (profile rows) ---------------- */
+        .advisors {
+            background: var(--white);
+            padding: clamp(64px, 8vw, 100px) 0;
+        }
+
+        .advisor {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 16px;
+            align-items: center;
+            background: var(--white);
+            border: 1px solid var(--sky-300);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.45s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.45s ease;
+            height: 100%;
+        }
+
+        .advisor:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-color: #c6defe
+        }
+
+        .avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #cfe3ff;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .advisor:hover .avatar {
+            transform: scale(1.1);
+            border-color: var(--ink-600);
+        }
+
+        .role {
+            color: var(--ink-700);
+            font-weight: 800;
+            font-size: .92rem
+        }
+
+        .name {
+            font-weight: 900;
+            color: var(--ink-900)
+        }
+
+        .desc {
+            color: var(--text-500);
+            margin: 4px 0 0
+        }
+
+        /* ---------------- PROCESS (step cards) ---------------- */
+        .process {
+            background: var(--sky-100);
+            padding: clamp(64px, 8vw, 100px) 0;
+        }
+
+        .step-card {
+            background: var(--white);
+            border: 1px solid var(--sky-300);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            height: 100%;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-index {
+            display: inline-grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #e9f2ff;
+            border: 1px solid #cfe3ff;
+            color: var(--ink-800);
+            font-weight: 900;
+        }
+
+        /* ---------------- CTA ---------------- */
+        .cta {
+            padding: clamp(56px, 6vw, 90px) 0;
+            background: linear-gradient(180deg, var(--white), var(--sky-100));
+            text-align: center;
+            border-top: 1px solid var(--sky-300);
+        }
+
+        .cta .box {
+            background: var(--white);
+            border: 1px solid var(--sky-300);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            margin: 0 auto;
+            max-width: 880px;
+        }
+
+        /* Remove side scroll on very small screens */
+        @media (max-width: 576px) {
+            .hero .grid {
+                padding: 0 12px;
+                margin-top: 15px;
+            }
+        }
+
+        /* PRELOADER – Logo only with pulse animation */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgb(101, 139, 201) 0%,
+                    /* strong blue left */
+                    rgb(162, 191, 237) 35%,
+                    /* fade quickly */
+                    rgb(178, 236, 216) 75%,
+                    /* fade in green right */
+                    rgb(136, 219, 192) 100%
+                    /* strong green right */
+                );
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            width: 255px;
+            height: auto;
+            animation: pulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(0.92);
+                opacity: 0.75;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- PRELOADER – Only logo with pulse -->
+    <div id="preloader">
+        <img src="ayutara final (1).png" alt="Ayutara" class="loader-logo">
+    </div>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <!-- Logo and Brand -->
+            <a class="navbar-brand" style="gap: 16px;" href="index.html">
+                <div class="logo-icon">
+                    <img src="ayutara final (1).png" alt="Ayutara Logo"
+                        style="width:100px; height:70px; border-radius: 50px;">
+                </div>
+
+            </a>
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+
+
+            <!-- Navigation Items -->
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <!-- About -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="" id="aboutDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            About
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="about-overview.html">Overview</a></li>
+                            <li><a class="dropdown-item" href="leadership.html">Leadership</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Tech -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="techDropdown" role="button" data-bs-toggle="dropdown">
+                            Technology
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="tech-overview.html">Overview</a></li>
+                            <li><a class="dropdown-item" href="publications.html">Publications</a></li>
+                            <li><a class="dropdown-item" href="pipeline.overview.html">Pipeline</a></li>
+                            <li><a class="dropdown-item" href="publications.html#milestones">Milestones</a></li>
+                        </ul>
+                    </li>
+                    <!-- Clinical Trials -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="clinical-trials.overview.html">Clinical Process</a>
+                    </li>
+
+                    <!-- Investors -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="investorsDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            Investors
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="press.html">Press</a></li>
+                            <li><a class="dropdown-item" href="events.html">Events</a></li>
+                            <li><a class="dropdown-item" href="presentations.html">Presentations</a></li>
+                            <li><a class="dropdown-item" href="crowdsourcing.html">Crowd Sourcing</a></li>
+                            <li><a class="dropdown-item" href="investor-contacts.html">Investor Contacts</a></li>
+                            <li><a class="dropdown-item" href="email-alerts.html">Email Alerts</a></li>
+                            <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Contact -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="container">
+            <div class="grid">
+                <!-- Left copy -->
+                <div>
+                    <span class="badge-soft reveal in-view">Clinical Advisory Board</span>
+                    <h1 class="reveal delay-1">Evidence-Led Guidance for Safer, Faster Clinical Impact</h1>
+                    <p class="lead reveal delay-2">
+                        Physician-scientists advising trial design, endpoints, biomarker strategy and theranostic
+                        workflows—bringing precision and practicality to every study.
+                    </p>
+                    <div class="cta-row reveal delay-3">
+                        <a href="#advisors" class="btn btn-pill btn-primary-med">Meet the Advisors</a>
+                        <a href="#focus" class="btn btn-pill btn-outline-med">Focus Areas</a>
+                    </div>
+                </div>
+
+                <!-- Right visual -->
+                <div class="visual reveal delay-2">
+                    <div class="doc-card">
+                        <div class="doc-lanes">
+                            <div class="lane accent"></div>
+                            <div class="lane"></div>
+                            <div class="lane accent"></div>
+                            <div class="lane"></div>
+                        </div>
+                    </div>
+                    <span class="fly-badge">Clinical-Grade</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRUST STRIP ================= -->
+    <section class="trust">
+        <div class="container">
+            <div class="row g-3 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="item">✓ Multi-Center Ready</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="item">✓ Theranostic Experts</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="item">✓ RWE + PROs</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="item">✓ Patient-First</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-6">
+                    <h2 class="reveal">Who We Are</h2>
+                    <p class="reveal delay-1">
+                        A global group of oncologists, nuclear-medicine specialists and translational scientists
+                        providing scientific rigor, regulatory foresight and operational realism across programs.
+                    </p>
+                    <p class="reveal delay-2">
+                        From first-in-human to pivotal trials, we ensure endpoints, selection and workflows align
+                        with clinical practice and patient needs.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-sm-6 reveal">
+                            <div class="metric-card h-100">
+                                <div class="metric">
+                                    <span class="dot"></span>
+                                    <div><strong>Endpoints that matter</strong><br />PFS, ORR, PET response, PROs &
+                                        HRQoL.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 reveal delay-1">
+                            <div class="metric-card h-100">
+                                <div class="metric">
+                                    <span class="dot"></span>
+                                    <div><strong>Theranostic pathways</strong><br />PSMA/SSTR imaging-therapy
+                                        integration.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 reveal delay-2">
+                            <div class="metric-card h-100">
+                                <div class="metric">
+                                    <span class="dot"></span>
+                                    <div><strong>Sequencing frameworks</strong><br />RLT with SOC/IO/chemo for
+                                        durability.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 reveal delay-3">
+                            <div class="metric-card h-100">
+                                <div class="metric">
+                                    <span class="dot"></span>
+                                    <div><strong>Access & enablement</strong><br />Site readiness and safe scale-up.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- row -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOCUS ================= -->
+    <section id="focus" class="focus">
+        <div class="container">
+            <div class="section-head">
+                <h3 class="reveal">Strategic Focus Areas</h3>
+                <p class="reveal delay-1">Where our CAB shapes high-impact decisions to maximize outcomes and
+                    feasibility.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="focus-card h-100">
+                        <div class="focus-icon">T1</div>
+                        <h5>Trial Architecture</h5>
+                        <p>Adaptive Phase I–III designs, cohort strategy and stats aligned to standards of care.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal delay-1">
+                    <div class="focus-card h-100">
+                        <div class="focus-icon">BM</div>
+                        <h5>Biomarkers & CDx</h5>
+                        <p>Eligibility thresholds, imaging positivity, and companion diagnostic readiness.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal delay-2">
+                    <div class="focus-card h-100">
+                        <div class="focus-icon">TH</div>
+                        <h5>Theranostic Integration</h5>
+                        <p>PSMA/SSTR workflows for selection, dosing and response assessment.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="focus-card h-100">
+                        <div class="focus-icon">SQ</div>
+                        <h5>Sequencing</h5>
+                        <p>Optimal order with SOC/IO/chemo to improve durability while limiting toxicity.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal delay-1">
+                    <div class="focus-card h-100">
+                        <div class="focus-icon">EP</div>
+                        <h5>Endpoints & PROs</h5>
+                        <p>PFS, ORR, PET response plus HRQoL for meaningful clinical evidence.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal delay-2">
+                    <div class="focus-card h-100">
+                        <div class="focus-icon">AX</div>
+                        <h5>Access & Pathways</h5>
+                        <p>Site enablement, safety frameworks and RWE programs for scale.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ADVISORS ================= -->
+    <section id="advisors" class="advisors">
+        <div class="container">
+            <div class="section-head">
+                <h3 class="reveal">Advisory Panel</h3>
+                <p class="reveal delay-1">Global physician-scientists translating innovation into clinical practice.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="advisor">
+                        <img class="avatar" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600"
+                            alt="">
+                        <div>
+                            <div class="name">Dr. Jonathan Miles</div>
+                            <div class="role">Medical Oncology — Prostate</div>
+                            <p class="desc">PSMA-focused designs, biomarker selection and sequencing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal delay-1">
+                    <div class="advisor">
+                        <img class="avatar" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=600"
+                            alt="">
+                        <div>
+                            <div class="name">Dr. Aisha Raman</div>
+                            <div class="role">Nuclear Medicine — Theranostics</div>
+                            <p class="desc">Standardized imaging-therapy workflows and response frameworks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal delay-2">
+                    <div class="advisor">
+                        <img class="avatar" src="https://images.unsplash.com/photo-1550831107-1553da8c8464?w=600"
+                            alt="">
+                        <div>
+                            <div class="name">Dr. Emma Chen</div>
+                            <div class="role">Translational Science</div>
+                            <p class="desc">Biologic rationale for combinations and adaptive designs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="process">
+        <div class="container">
+            <div class="section-head">
+                <h3 class="reveal">Collaboration Framework</h3>
+                <p class="reveal delay-1">A clear path from concept to clinical impact.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="step-card h-100">
+                        <span class="step-index">01</span>
+                        <h6 class="mt-2 fw-bold">Program Review</h6>
+                        <p class="mb-0 text-muted">Target rationale, unmet need and feasibility mapping.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal delay-1">
+                    <div class="step-card h-100">
+                        <span class="step-index">02</span>
+                        <h6 class="mt-2 fw-bold">Trial Architecture</h6>
+                        <p class="mb-0 text-muted">Design, endpoints, eligibility and imaging schemas.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal delay-2">
+                    <div class="step-card h-100">
+                        <span class="step-index">03</span>
+                        <h6 class="mt-2 fw-bold">Clinical Enablement</h6>
+                        <p class="mb-0 text-muted">Sites, pathways, safety and data capture plans.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal delay-3">
+                    <div class="step-card h-100">
+                        <span class="step-index">04</span>
+                        <h6 class="mt-2 fw-bold">Evidence & Access</h6>
+                        <p class="mb-0 text-muted">PROs, RWE, publications and scale-ready delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta">
+        <div class="container">
+            <div class="box reveal">
+                <h3 class="fw-bold mb-2">Work With Our Clinical Advisory Board</h3>
+                <p class="mb-3 text-muted">
+                    Let’s co-design pragmatic, high-impact studies and enable safe access for patients.
+                </p>
+                <a class="btn btn-pill btn-primary-med" href="#">Start a Conversation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tiny scroll-reveal (no libraries) -->
+    <script>
+        (() => {
+            const els = document.querySelectorAll('.reveal');
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+                });
+            }, { threshold: .18 });
+            els.forEach(el => io.observe(el));
+        })();
+    </script>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="footer-logo" style="gap: 16px;">
+                        <div class="logo-icon">
+                            <img src="ayutara final (1) b.png" alt="Ayutara Logo" style="width:350%; height:250%;">
+                        </div>
+
+                    </div>
+                    <p class="footer-about">Ayutara Therapeutics is dedicated to developing novel, oral small-molecule
+                        therapies for chronic inflammatory diseases with significant unmet medical needs.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-light btn-sm mt-3"
+                            onclick="location.href='email-alerts.html#subscribe'">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h5 class="footer-heading">Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about-overview.html">About</a></li>
+                        <li><a href="tech-overview.html">Technology</a></li>
+                        <li><a href="clinical-trials.overview.html">Clinical Process</a></li>
+                        <li><a href="investor-contacts.html">Investors</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h5 class="footer-heading">Technology</h5>
+                    <ul class="footer-links">
+                        <li><a href="tech-overview.html">Overview</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="pipeline.overview.html">Pipeline</a></li>
+                        <li><a href="publications.html#milestones">Milestones</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-heading">Investors</h5>
+                    <ul class="footer-links">
+                        <li><a href="press.html">Press</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="presentations.html">Presentations</a></li>
+                        <li><a href="crowdsourcing.html">crowd sourcing</a></li>
+                        <li><a href="investor-contacts.html">Investor contact</a></li>
+                        <li><a href="email-alerts.html">email alerts</a></li>
+                        <li><a href="faqs.html">Faqs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-heading">Corporate Office</h5>
+
+                    <p class="mb-1">
+                        <strong>Ayutara Therapeutics, Inc.</strong>
+                    </p>
+
+                    <p class="mb-2">
+                        7150 Holland Dr<br>
+                        Frisco, TX 75035<br>
+                        USA
+                    </p>
+
+                    <p class="mb-1">
+                        <i class="bi bi-envelope"></i>
+                        <a href="mailto:info@ayutara.com"
+                            style="text-decoration: none; color: ivory;">info@ayutara.com</a>
+                    </p>
+
+                    <p class="mb-0">
+                        <i class="bi bi-briefcase"></i>
+                        <a href="mailto:admin@ayutara.com"
+                            style="text-decoration: none; color: ivory;">admin@ayutara.com</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ayutara Therapeutics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+
+        window.addEventListener('load', function () {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+                setTimeout(() => preloader.remove(), 600);
+            }, 200);
+        });
+
+    </script>
+</body>
+
+</html>

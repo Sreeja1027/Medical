@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayutara Therapeutics - Crowd Sourcing</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons (Bootstrap Icons) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+
+  <style>
+    :root {
+      --navy: #062e3f;
+      --navy-dark: #041f2d;
+      --accent: #a0c5e8;
+      --light-bg: #f0fbff;
+      --white: #ffffff;
+      --text-dark: #0d2a3e;
+      --text-muted: #4b6b7a;
+      --shadow: 0 8px 24px rgba(6, 58, 75, 0.12);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      padding: 1rem 0;
+    }
+
+    .nav-link {
+      color: var(--navy) !important;
+      font-weight: 500;
+      padding: 0.6rem 1rem;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+      color: white;
+      padding: clamp(6rem, 18vw, 11rem) 1.25rem 5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.32);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 7vw, 3.6rem);
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero .lead {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+    }
+
+    .section {
+      padding: clamp(3.5rem, 8vw, 6.5rem) 1.25rem;
+    }
+
+    .section.light {
+      background: var(--light-bg);
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2.25rem;
+      text-align: center;
+    }
+
+    .card {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+      height: 100%;
+      background: white;
+    }
+
+    .card i {
+      transition: transform 0.4s ease, color 0.4s ease;
+      display: inline-block;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px rgba(6, 46, 63, 0.2);
+    }
+
+    .card:hover i {
+      transform: scale(1.15) rotate(5deg);
+      color: var(--navy) !important;
+    }
+
+    /* ───── Timeline ───── */
+    .step-timeline {
+      position: relative;
+      padding: 1.5rem 0;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 40px;
+      bottom: 40px;
+      left: 50%;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), #e8f4ff);
+      transform: translateX(-50%);
+      border-radius: 3px;
+      z-index: 1;
+      transition: height 1.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .step-item {
+      position: relative;
+      margin: 3.5rem 0;
+    }
+
+    .step-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.4rem 1.6rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(160, 197, 232, 0.12);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(6, 46, 63, 0.18);
+    }
+
+    .step-icon {
+      width: 54px;
+      height: 54px;
+      background: var(--navy);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      box-shadow: 0 6px 20px rgba(6, 46, 63, 0.28);
+      position: absolute;
+      left: 50%;
+      top: -27px;
+      transform: translateX(-50%);
+      z-index: 3;
+      transition: all 0.45s ease;
+    }
+
+    .step-item:hover .step-icon {
+      background: var(--accent);
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    .step-content-left {
+      padding-right: 2.5rem;
+      text-align: right;
+    }
+
+    .step-content-right {
+      padding-left: 2.5rem;
+      text-align: left;
+    }
+
+    /* Mobile timeline */
+    @media (max-width: 991px) {
+      .timeline-line {
+        left: 27px;
+        transform: none;
+      }
+
+      .step-icon {
+        left: 0;
+        top: 0;
+        transform: none;
+      }
+
+      .step-content-left,
+      .step-content-right {
+        padding-left: 4.8rem !important;
+        padding-right: 1rem !important;
+        text-align: left !important;
+      }
+
+      .step-item {
+        margin: 3rem 0;
+      }
+    }
+
+    .btn {
+      padding: 0.8rem 2.2rem;
+      font-size: 1.05rem;
+      border-radius: 50px;
+      transition: all 0.35s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #c8e8f5;
+      padding: 4rem 1.25rem 2.5rem;
+    }
+
+    footer a {
+      color: #c8e8f5;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        padding-top: 8rem;
+        padding-bottom: 4rem;
+      }
+
+      .section {
+        padding: 3.5rem 1rem;
+      }
+
+      h2 {
+        margin-bottom: 1.8rem;
+      }
+
+      .card {
+        margin-bottom: 1.5rem;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 320px;
+        margin: 0.5rem auto;
+        display: block;
+      }
+    }
+
+    /* PRELOADER – Logo only with pulse animation */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg,
+          rgb(101, 139, 201) 0%,
+          /* strong blue left */
+          rgb(162, 191, 237) 35%,
+          /* fade quickly */
+          rgb(178, 236, 216) 75%,
+          /* fade in green right */
+          rgb(136, 219, 192) 100%
+          /* strong green right */
+        );
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      width: 255px;
+      height: auto;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(0.92);
+        opacity: 0.75;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PRELOADER – Only logo with pulse -->
+  <div id="preloader">
+    <img src="ayutara final (1).png" alt="Ayutara" class="loader-logo">
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <!-- Logo and Brand -->
+      <a class="navbar-brand" style="gap: 16px;" href="index.html">
+        <div class="logo-icon">
+          <img src="ayutara final (1).png" alt="Ayutara Logo" style="width:100px; height:70px; border-radius: 50px;">
+        </div>
+      </a>
+
+      <!-- Mobile Toggle Button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+
+      <!-- Navigation Items -->
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ms-auto">
+          <!-- Home -->
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <!-- About -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="" id="aboutDropdown" role="button" data-bs-toggle="dropdown">
+              About
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="leadership.html">Leadership</a></li>
+            </ul>
+          </li>
+
+          <!-- Tech -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="techDropdown" role="button" data-bs-toggle="dropdown">
+              Technology
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="tech-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="publications.html">Publications</a></li>
+              <li><a class="dropdown-item" href="pipeline.overview.html">Pipeline</a></li>
+              <li><a class="dropdown-item" href="publications.html#milestones">Milestones</a></li>
+            </ul>
+          </li>
+
+          <!-- Clinical Trials -->
+          <li class="nav-item">
+            <a class="nav-link" href="clinical-trials.overview.html">Clinical Process</a>
+          </li>
+
+          <!-- Investors -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="investorsDropdown" role="button" data-bs-toggle="dropdown">
+              Investors
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="press.html">Press</a></li>
+              <li><a class="dropdown-item" href="events.html">Events</a></li>
+              <li><a class="dropdown-item" href="presentations.html">Presentations</a></li>
+              <li><a class="dropdown-item" href="crowdsourcing.html">Crowd Sourcing</a></li>
+              <li><a class="dropdown-item" href="investor-contacts.html">Investor Contacts</a></li>
+              <li><a class="dropdown-item" href="email-alerts.html">Email Alerts</a></li>
+              <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+            </ul>
+          </li>
+
+          <!-- Contact -->
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content" data-aos="fade-up" data-aos-duration="1000">
+      <h1 style="color: antiquewhite;">Advancing the Future of Precision Cancer Care
+      </h1>
+      <p class="lead my-4" style="color: white;">Invest in Ayutara Therapeutics through Regulation CF and support the
+        development of targeted radiopharmaceutical therapies designed to transform oncology outcomes.</p>
+      <a href="#how-to-invest" class="btn btn-light btn-lg px-5 py-3 rounded-pill shadow">Explore the Opportunity</a>
+    </div>
+  </section>
+
+  <!-- What is Crowd Sourcing -->
+  <section class="section">
+    <div class="container">
+      <h2 data-aos="fade-up">Why Crowdfunded Investing Matters</h2>
+      <p class="text-center text-muted mb-5" data-aos="fade-up" data-aos-delay="150">
+        Regulation Crowdfunding (Reg CF) enables individuals to invest directly in innovative biotech companies like
+        Ayutara—backing science with real-world impact.
+      </p>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card p-4 text-center h-100">
+            <i class="bi bi-people-fill fs-1  mb-3" style=" color: #8EC53E;"></i>
+            <h5>Open to Everyday Investors</h5>
+            <p> Participate as a non-accredited investor with accessible minimum investment thresholds.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card p-4 text-center h-100">
+            <i class="bi bi-shield-lock-fill fs-1 mb-3" style=" color: #8EC53E;"></i>
+            <h5>Regulatory Transparency</h5>
+            <p>SEC-regulated fundraising with defined disclosures, compliance, and investor protection.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card p-4 text-center h-100">
+            <i class="bi bi-graph-up fs-1 mb-3" style=" color:#8EC53E;"></i>
+            <h5>Equity Participation</h5>
+            <p>Gain ownership in Ayutara Therapeutics and share in long-term value creation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Invest -->
+  <section class="section light" id="how-to-invest">
+    <div class="container">
+      <h2 data-aos="fade-down">Your Path to Investing in Ayutara</h2>
+      <div class="step-timeline position-relative">
+        <div class="timeline-line" id="timelineProgress"></div>
+
+        <div class="step-item" data-aos="fade-up" data-aos-delay="100">
+          <div class="row align-items-center">
+            <div class="col-lg-5 step-content-left">
+              <div class="step-card">
+                <h4>Step 1: Create Your Account</h4>
+                <p> Register on our approved crowdfunding platform partner to access the offering.</p>
+              </div>
+            </div>
+            <div class="col-lg-2 text-center position-relative">
+              <div class="step-icon">1</div>
+            </div>
+            <div class="col-lg-5"></div>
+          </div>
+        </div>
+
+        <div class="step-item" data-aos="fade-up" data-aos-delay="250">
+          <div class="row align-items-center flex-lg-row-reverse">
+            <div class="col-lg-5 step-content-right">
+              <div class="step-card">
+                <h4>Step 2: Evaluate the Offering</h4>
+                <p>Review Form C, development roadmap, financial disclosures, and risk factors.</p>
+              </div>
+            </div>
+            <div class="col-lg-2 text-center position-relative">
+              <div class="step-icon">2</div>
+            </div>
+            <div class="col-lg-5"></div>
+          </div>
+        </div>
+
+        <div class="step-item" data-aos="fade-up" data-aos-delay="400">
+          <div class="row align-items-center">
+            <div class="col-lg-5 step-content-left">
+              <div class="step-card">
+                <h4>Step 3: Complete Your Investment</h4>
+                <p> Select your investment amount and securely finalize your participation.</p>
+              </div>
+            </div>
+            <div class="col-lg-2 text-center position-relative">
+              <div class="step-icon">3</div>
+            </div>
+            <div class="col-lg-5"></div>
+          </div>
+        </div>
+
+        <div class="step-item" data-aos="fade-up" data-aos-delay="550">
+          <div class="row align-items-center flex-lg-row-reverse">
+            <div class="col-lg-5 step-content-right">
+              <div class="step-card">
+                <h4>Step 4: Track Our Progress</h4>
+                <p> Receive ongoing updates on scientific milestones and company advancements.</p>
+              </div>
+            </div>
+            <div class="col-lg-2 text-center position-relative">
+              <div class="step-icon">4</div>
+            </div>
+            <div class="col-lg-5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="section">
+    <div class="container">
+      <h2 data-aos="fade-up">Why Invest in Ayutara Therapeutics</h2>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-right" data-aos-delay="100">
+          <div class="card p-4 h-100">
+            <h5>Scientific Advancement</h5>
+            <p>Support the development of targeted radiopharmaceutical solutions in oncology.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
+          <div class="card p-4 h-100">
+            <h5>Growth Potential</h5>
+            <p>Participate in value creation as programs advance toward clinical milestones.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-right" data-aos-delay="300">
+          <div class="card p-4 h-100">
+            <h5>Early Access Advantage</h5>
+            <p>Receive investor communications, insights, and milestone-based updates</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-left" data-aos-delay="400">
+          <div class="card p-4 h-100">
+            <h5>Meaningful Impact</h5>
+            <p> Join a mission-driven effort to improve cancer treatment precision worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current Offering -->
+  <section class="section light">
+    <div class="container" data-aos="fade-up">
+      <h2 data-aos="fade-up">Our Current Offering</h2>
+      <div class="card p-5 text-center mx-auto" style="max-width: 720px;">
+        <h4>Regulation CF Campaign</h4>
+        <div class="my-4 fs-5">
+          <p><strong> Target Raise</strong> $1,000,000 to advance ATX-101 toward IND filing</p>
+          <p><strong>Minimum Investment:</strong> $250</p>
+          <p><strong>Share Price:</strong> $5 per share</p>
+        </div>
+        <a href="#" target="_blank" class="btn btn-primary btn-lg px-5 py-3 rounded-pill mt-3">
+          View Offering Details
+        </a>
+        <small class="d-block mt-4 text-muted">
+          Investing involves risk, including possible loss of principal. Review all disclosures carefully before
+          investing.
+        </small>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" data-aos="fade-up">
+      <h2 data-aos="fade-up">Frequently Asked Questions</h2>
+      <div class="accordion accordion-flush mx-auto" id="faqAccordion" style="max-width: 900px;">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              What is Regulation CF?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              Regulation Crowdfunding allows eligible companies to raise capital from the public through SEC-registered
+              platforms, including non-accredited investors.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              What risks should investors consider?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse">
+            <div class="accordion-body">
+              Biotechnology investments carry scientific, regulatory, and market risks, including the possibility of
+              delayed development or loss of capital.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              How will updates be shared?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse">
+            <div class="accordion-body">
+              Investors receive regular progress updates through official platform communications and email
+              notifications.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container text-center" data-aos="zoom-in">
+      <h2>RBe Part of the Next Breakthrough</h2>
+      <p class="lead mb-4">Join Ayutara Therapeutics in advancing precision oncology through innovative
+        radiopharmaceutical science.</p>
+
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="contact.html" target="_blank" class="btn btn-light btn-lg px-5 py-3 rounded-pill">
+          IInvest Today
+        </a>
+        <button type="button" class="btn btn-light btn-lg px-4 py-2 rounded-pill"
+          onclick="location.href='email-alerts.html#subscribe'">
+          Subscribe to Updates
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with last section button -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0">
+          <div class="footer-logo" style="gap: 16px;">
+            <div class="logo-icon">
+              <img src="ayutara final (1) b.png" alt="Ayutara Logo" style="width:350%; height:250%;">
+            </div>
+
+          </div>
+          <p class="footer-about">Ayutara Therapeutics is dedicated to developing novel, oral small-molecule therapies
+            for chronic inflammatory diseases with significant unmet medical needs.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-light btn-sm mt-3"
+              onclick="location.href='email-alerts.html#subscribe'">
+              Subscribe
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+          <h5 class="footer-heading">Company</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-overview.html">About</a></li>
+            <li><a href="tech-overview.html">Technology</a></li>
+            <li><a href="clinical-trials.overview.html">Clinical Process</a></li>
+            <li><a href="investor-contacts.html">Investors</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+          <h5 class="footer-heading">Technology</h5>
+          <ul class="footer-links">
+            <li><a href="tech-overview.html">Overview</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="pipeline.overview.html">Pipeline</a></li>
+            <li><a href="publications.html#milestones">Milestones</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="footer-heading">Investors</h5>
+          <ul class="footer-links">
+            <li><a href="press.html">Press</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="presentations.html">Presentations</a></li>
+            <li><a href="crowdsourcing.html">crowd sourcing</a></li>
+            <li><a href="investor-contacts.html">Investor contact</a></li>
+            <li><a href="email-alerts.html">email alerts</a></li>
+            <li><a href="faqs.html">Faqs</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="footer-heading">Corporate Office</h5>
+
+          <p class="mb-1">
+            <strong>Ayutara Therapeutics, Inc.</strong>
+          </p>
+
+          <p class="mb-2">
+            7150 Holland Dr<br>
+            Frisco, TX 75035<br>
+            USA
+          </p>
+
+          <p class="mb-1">
+            <i class="bi bi-envelope"></i>
+            <a href="mailto:info@ayutara.com" style="text-decoration: none; color: ivory;">info@ayutara.com</a>
+          </p>
+
+          <p class="mb-0">
+            <i class="bi bi-briefcase"></i>
+            <a href="mailto:admin@ayutara.com" style="text-decoration: none; color: ivory;">admin@ayutara.com</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Ayutara Therapeutics. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 900,
+      once: true,
+      offset: 60,
+      easing: 'ease-out-cubic'
+    });
+
+    // Progress line
+    let raf = false;
+    function updateLine() {
+      const line = document.getElementById('timelineProgress');
+      if (!line) return;
+
+      const rect = line.parentElement.getBoundingClientRect();
+      const vh = window.innerHeight;
+
+      if (rect.top < vh * 0.8) {
+        const progress = Math.min(1, Math.max(0, (vh * 0.8 - rect.top) / rect.height));
+        line.style.height = progress * 100 + '%';
+      }
+      raf = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!raf) {
+        raf = true;
+        requestAnimationFrame(updateLine);
+      }
+    }, { passive: true });
+
+    updateLine();
+
+    // Navbar scroll effect
+
+    // Preloader hide
+    window.addEventListener('load', function () {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+        setTimeout(() => preloader.remove(), 600);
+      }, 200);
+    });
+
+  </script>
+</body>
+
+</html>

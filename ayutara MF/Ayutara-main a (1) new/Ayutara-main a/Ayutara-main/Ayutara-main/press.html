@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayutara - Innovating Medicine</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons (Bootstrap Icons) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --blue-900: #0B2F4A;
+      --blue-700: #1E5F91;
+      --blue-600: #2563EB;
+      --blue-500: #3B82F6;
+      --sky-100: #F3F8FF;
+      --sky-200: #E8F1FF;
+      --white: #fff;
+      --text: #394654;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 6px 16px rgba(16, 55, 97, .08);
+      --shadow-md: 0 12px 28px rgba(16, 55, 97, .15);
+    }
+
+    /* RESET */
+    body {
+
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    img {
+
+      display: block
+    }
+
+    /* ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all .8s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    .delay-1 {
+      transition-delay: .15s
+    }
+
+    .delay-2 {
+      transition-delay: .3s
+    }
+
+    .delay-3 {
+      transition-delay: .45s
+    }
+
+    /* BUTTONS */
+    .btn-pill {
+      padding: 11px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .btn-blue {
+      background: var(--blue-600);
+      color: white;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-700);
+    }
+
+    /* HERO */
+    .hero-press {
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+      padding: 170px 0;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .hero-text {
+      max-width: 660px;
+      margin: auto;
+      opacity: .9;
+      margin-top: 12px;
+      font-size: 1.1rem;
+    }
+
+    /* FEATURE PR */
+    .feature-block {
+      background: var(--sky-100);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      border: 1px solid var(--sky-200);
+      box-shadow: var(--shadow-md);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .feature-block:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(16, 55, 97, .22);
+    }
+
+    .feature-img {
+      border-radius: var(--radius-lg);
+      height: 250px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .feature-block:hover .feature-img {
+      transform: scale(1.03);
+    }
+
+    /* PRESS GRID */
+    .press-card {
+      background: white;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--sky-200);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: .3s;
+      height: 100%;
+    }
+
+    .press-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .press-img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .press-card:hover .press-img {
+      transform: scale(1.08);
+    }
+
+    .press-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 5px;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .press-card p {
+      font-size: 0.95rem;
+      color: var(--text);
+      opacity: 0.85;
+    }
+
+    .p-tag {
+      background: var(--blue-600);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    /* ✅ NEW ARCHIVE – TIMELINE */
+    .archive {
+      background: var(--sky-100);
+      padding: 80px 0;
+    }
+
+    .timeline {
+      border-left: 3px solid var(--blue-600);
+      margin-left: 15px;
+      padding-left: 20px;
+    }
+
+    .t-item {
+      position: relative;
+      margin-bottom: 30px;
+      transition: .3s;
+      padding: 16px 18px;
+      background: white;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--sky-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .t-item:hover {
+      background: var(--sky-200);
+      transform: translateX(6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .t-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      position: absolute;
+      left: -31px;
+      top: 18px;
+      border: 3px solid var(--sky-100);
+    }
+
+    .t-date {
+      color: var(--blue-700);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .t-text {
+      font-weight: 600;
+      color: var(--blue-900);
+      font-size: 1.05rem;
+    }
+
+    /* ✅ NEW CTA */
+    .cta {
+      padding: 100px 0;
+      background: linear-gradient(180deg, var(--white), var(--sky-100));
+    }
+
+    .cta-box {
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--sky-200);
+      padding: 40px;
+      max-width: 860px;
+      margin: auto;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      gap: 26px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .cta-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(16, 55, 97, .25);
+    }
+
+    .cta-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+
+    @media(max-width:768px) {
+      .cta-box {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+    }
+
+    /* PRELOADER – Logo only with pulse animation */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg,
+          rgb(101, 139, 201) 0%,
+          /* strong blue left */
+          rgb(162, 191, 237) 35%,
+          /* fade quickly */
+          rgb(178, 236, 216) 75%,
+          /* fade in green right */
+          rgb(136, 219, 192) 100%
+          /* strong green right */
+        );
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      width: 255px;
+      height: auto;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(0.92);
+        opacity: 0.75;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- PRELOADER – Only logo with pulse -->
+  <div id="preloader">
+    <img src="ayutara final (1).png" alt="Ayutara" class="loader-logo">
+  </div>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <!-- Logo and Brand -->
+      <a class="navbar-brand" style="gap: 16px;" href="index.html">
+        <div class="logo-icon">
+          <img src="ayutara final (1).png" alt="Ayutara Logo" style="width:100px; height:70px; border-radius: 50px;">
+        </div>
+      </a>
+
+      <!-- Mobile Toggle Button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+
+      <!-- Navigation Items -->
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ms-auto">
+          <!-- Home -->
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <!-- About -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="" id="aboutDropdown" role="button" data-bs-toggle="dropdown">
+              About
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="leadership.html">Leadership</a></li>
+            </ul>
+          </li>
+
+          <!-- Tech -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="techDropdown" role="button" data-bs-toggle="dropdown">
+              Technology
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="tech-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="publications.html">Publications</a></li>
+              <li><a class="dropdown-item" href="pipeline.overview.html">pipeline</a></li>
+              <li><a class="dropdown-item" href="publications.html#milestones">Milestones</a></li>
+            </ul>
+          </li>
+          <!-- Clinical Trials -->
+          <li class="nav-item">
+            <a class="nav-link" href="clinical-trials.overview.html">Clinical Process</a>
+          </li>
+
+          <!-- Investors -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="investorsDropdown" role="button" data-bs-toggle="dropdown">
+              Investors
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="press.html">Press</a></li>
+              <li><a class="dropdown-item" href="events.html">Events</a></li>
+              <li><a class="dropdown-item" href="presentations.html">Presentations</a></li>
+              <li><a class="dropdown-item" href="crowdsourcing.html">Crowd Sourcing</a></li>
+              <li><a class="dropdown-item" href="investor-contacts.html">Investor Contacts</a></li>
+              <li><a class="dropdown-item" href="email-alerts.html">Email Alerts</a></li>
+              <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+            </ul>
+          </li>
+
+          <!-- Contact -->
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  </nav>
+  <!-- ✅ HERO -->
+  <section class="hero-press">
+    <h1 class="hero-title reveal">Press Releases</h1>
+    <p class="hero-text reveal delay-1">
+      The latest official announcements from Ayutara Therapeutics — advancing nuclear medicine & innovative
+      radiopharmaceutical therapies.
+    </p>
+  </section>
+
+
+  <!-- ✅ FEATURE PRESS -->
+  <section class="py-5">
+    <div class="container">
+      <div class="feature-block reveal">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <img src="img/presshero2.jpeg" class="feature-img">
+          </div>
+          <div class="col-lg-6">
+            <span class="p-tag">Featured</span>
+            <h2 class="mt-3 fw-bold" style="color:var(--blue-900)">Ayutara Announces Phase II Trial Success
+            </h2>
+            <p class="mt-2">
+              New clinical results show improved efficacy of radioligand therapy in prostate cancer
+              patients.
+            </p>
+            <button class="btn btn-blue btn-pill mt-2" onclick="location.href='events.html'">Read More →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ✅ PRESS GRID -->
+  <section class="py-4">
+    <div class="container">
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold reveal" style="color:var(--blue-900)">Recent Announcements</h2>
+        <p class="reveal delay-1">Company updates & industry insights</p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="press-card">
+            <img src="img/presshero.jpeg" class="press-img">
+            <div class="p-3">
+              <p class="t-date">Feb 2025</p>
+              <h3 style="color:var(--blue-900)">Ayutara Opens New Research Lab</h3>
+              <p>New clinical imaging facility increases access to RLT.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal delay-1">
+          <div class="press-card">
+            <img src="img/press1.jpeg" class="press-img">
+            <div class="p-3">
+              <p class="t-date">Jan 2025</p>
+              <h3 style="color:var(--blue-900)">Manufacturing Partnership Expanded</h3>
+              <p>Collaboration boosts production capacity worldwide.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal delay-2">
+          <div class="press-card">
+            <img src="img/press3.jpeg" class="press-img">
+            <div class="p-3">
+              <p class="t-date">Nov 2024</p>
+              <h3 style="color:var(--blue-900)">Ayutara Wins Innovation Award</h3>
+              <p>Recognized for breakthroughs in targeted therapy.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ✅ ✅ NEW ARCHIVE TIMELINE -->
+  <section class="archive">
+    <div class="container">
+      <h2 class="fw-bold text-center reveal" style="color:var(--blue-900)">Press Archive</h2>
+
+      <div class="timeline mt-4">
+
+        <div class="t-item reveal">
+          <span class="t-dot"></span>
+          <span class="t-date">Oct 2024</span>
+          <div class="t-text">Collaboration with BioSphere Labs</div>
+        </div>
+
+        <div class="t-item reveal delay-1">
+          <span class="t-dot"></span>
+          <span class="t-date">Aug 2024</span>
+          <div class="t-text">New R&D Team Expansion</div>
+        </div>
+
+        <div class="t-item reveal delay-2">
+          <span class="t-dot"></span>
+          <span class="t-date">Jun 2024</span>
+          <div class="t-text">First-in-Human Study Initiated</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ✅ ✅ NEW CTA -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+
+        <img src="img/press.jpeg" class="cta-img">
+
+        <div>
+          <h2 class="fw-bold" style="color:rgb(0, 0, 0)">Media Inquiries</h2>
+          <p class="mt-2" style="color:rgb(0, 0, 0)">
+            For interviews, quotes, or public announcements,
+            please reach out to our media relations team.
+          </p>
+          <button class="btn btn-blue btn-pill mt-2" onclick="location.href='contact.html'">Contact Us →</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SCROLL REVEAL JS -->
+  <script>
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .15 });
+    els.forEach(el => io.observe(el));
+  </script>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0">
+          <div class="footer-logo" style="gap: 16px;">
+            <div class="logo-icon">
+              <img src="ayutara final (1) b.png" alt="Ayutara Logo" style="width:350%; height:250%;">
+            </div>
+
+          </div>
+          <p class="footer-about">Ayutara Therapeutics is dedicated to developing novel, oral small-molecule therapies
+            for chronic inflammatory diseases with significant unmet medical needs.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-light btn-sm mt-3"
+              onclick="location.href='email-alerts.html#subscribe'">
+              Subscribe
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+          <h5 class="footer-heading">Company</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-overview.html">About</a></li>
+            <li><a href="tech-overview.html">Technology</a></li>
+            <li><a href="clinical-trials.overview.html">Clinical Process</a></li>
+            <li><a href="investor-contacts.html">Investors</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+          <h5 class="footer-heading">Technology</h5>
+          <ul class="footer-links">
+            <li><a href="tech-overview.html">Overview</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="pipeline.overview.html">Pipeline</a></li>
+            <li><a href="publications.html#milestones">Milestones</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="footer-heading">Investors</h5>
+          <ul class="footer-links">
+            <li><a href="press.html">Press</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="presentations.html">Presentations</a></li>
+            <li><a href="crowdsourcing.html">crowd sourcing</a></li>
+            <li><a href="investor-contacts.html">Investor contact</a></li>
+            <li><a href="email-alerts.html">email alerts</a></li>
+            <li><a href="faqs.html">Faqs</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="footer-heading">Corporate Office</h5>
+
+          <p class="mb-1">
+            <strong>Ayutara Therapeutics, Inc.</strong>
+          </p>
+
+          <p class="mb-2">
+            7150 Holland Dr<br>
+            Frisco, TX 75035<br>
+            USA
+          </p>
+
+          <p class="mb-1">
+            <i class="bi bi-envelope"></i>
+            <a href="mailto:info@ayutara.com" style="text-decoration: none; color: ivory;">info@ayutara.com</a>
+          </p>
+
+          <p class="mb-0">
+            <i class="bi bi-briefcase"></i>
+            <a href="mailto:admin@ayutara.com" style="text-decoration: none; color: ivory;">admin@ayutara.com</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Ayutara Therapeutics. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Preloader hide
+    window.addEventListener('load', function () {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+        setTimeout(() => preloader.remove(), 600);
+      }, 200);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayutara - Innovating Medicine</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons (Bootstrap Icons) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --blue-dark: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --navy: #1e293b;
+      --gray: #f8fafc;
+      --steel: #64748b;
+      --radius-xl: 2rem;
+      --radius-lg: 1.5rem;
+      --shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+      --shadow-deep: 0 20px 50px rgba(0, 0, 0, 0.15);
+      --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--gray);
+      color: var(--navy);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO – CLEAN & CENTERED ===== */
+    .hero {
+      position: relative;
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--gray);
+      padding: 4rem 1rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--blue-bg) 0%, var(--blue-light) 50%, #ffffff 100%);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 900;
+      color: var(--blue-dark);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      color: black;
+      margin-bottom: 2rem;
+    }
+
+    .hero .lead {
+      color: var(--steel);
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* Small Animated Circle */
+    .pulse-circle {
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, var(--blue) 0%, transparent 70%);
+      border-radius: 50%;
+      position: relative;
+      margin: 0 auto 2rem;
+      animation: pulseGlow 2.5s infinite ease-in-out;
+      margin-top: 80px;
+    }
+
+    .pulse-circle::before {
+      content: '';
+      position: absolute;
+      inset: 15px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      animation: pulseInner 2.5s infinite ease-in-out;
+    }
+
+    .pulse-circle i {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.8rem;
+      color: var(--blue);
+      z-index: 2;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 0 30px rgba(37, 99, 235, 0);
+      }
+    }
+
+    @keyframes pulseInner {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+
+    /* ===== FAQ – MODERN CARD GRID ===== */
+    .faq-section {
+      padding: 6rem 0;
+      background: white;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .faq-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .faq-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--blue);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.5s ease;
+    }
+
+    .faq-card:hover::before,
+    .faq-card.active::before {
+      transform: scaleY(1);
+    }
+
+    .faq-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-deep);
+      border-color: var(--blue-light);
+    }
+
+    .faq-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .faq-header h5 {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin: 0;
+      flex: 1;
+    }
+
+    .faq-icon {
+      font-size: 1.3rem;
+      color: var(--blue);
+      transition: transform 0.4s ease;
+    }
+
+    .faq-card.active .faq-icon {
+      transform: rotate(180deg);
+      color: var(--blue-dark);
+    }
+
+    .faq-body {
+      margin-top: 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.5s ease;
+      color: var(--steel);
+    }
+
+    .faq-card.active .faq-body {
+      max-height: 200px;
+      padding-top: 0.5rem;
+    }
+
+    /* ===== TOPIC TABS ===== */
+    .topics {
+      padding: 1rem 0;
+      background: var(--blue-bg);
+    }
+
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 1rem;
+    }
+
+    .topic-tab {
+      background: white;
+      color: var(--blue);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .topic-tab:hover {
+      background: var(--blue);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .topic-tab.active {
+      background: var(--blue-dark);
+      color: white;
+      border-color: var(--blue-dark);
+    }
+
+    /* ===== CTA CARD ===== */
+    .cta-card {
+      background: var(--blue);
+      color: white;
+      padding: 2.5rem;
+      border-radius: var(--radius-xl);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 15px 40px rgba(37, 99, 235, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .cta-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 55px rgba(37, 99, 235, 0.4);
+    }
+
+    .cta-card h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .btn-cta {
+      background: white;
+      color: var(--blue);
+      padding: 0.9rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: var(--transition);
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      color: white;
+      padding: 4rem 0 2rem;
+      font-size: 0.9rem;
+      margin-top: 80px;
+    }
+
+    footer a {
+      color: #bfdbfe;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero {
+        min-height: 70vh;
+        padding: 3rem 1rem;
+      }
+
+      .pulse-circle {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 1.5rem;
+      }
+
+      .pulse-circle i {
+        font-size: 2.2rem;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .topic-tabs {
+        gap: 0.6rem;
+      }
+
+      .topic-tab {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+      }
+
+      .cta-card {
+        padding: 2rem;
+      }
+
+      .btn-cta {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (hover: none) {
+
+      .faq-card:hover,
+      .topic-tab:hover,
+      .btn-cta:hover {
+        transform: none !important;
+      }
+    }
+
+    /* PRELOADER – Logo only with pulse animation */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg,
+          rgb(101, 139, 201) 0%,
+          /* strong blue left */
+          rgb(162, 191, 237) 35%,
+          /* fade quickly */
+          rgb(178, 236, 216) 75%,
+          /* fade in green right */
+          rgb(136, 219, 192) 100%
+          /* strong green right */
+        );
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      width: 255px;
+      height: auto;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(0.92);
+        opacity: 0.75;
+      }
+    }
+
+    /* =====================================================
+   ADD-ONLY ANIMATIONS & PARALLAX — FAQ PAGE
+===================================================== */
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* --------------------
+   PAGE LOAD FADE
+-------------------- */
+    body {
+      animation: pageFadeIn 0.6s ease forwards;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* --------------------
+   HERO TEXT STAGGER
+-------------------- */
+    .hero-content h1,
+    .hero-content .lead,
+    .hero-content p {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: heroReveal 0.9s ease forwards;
+    }
+
+    .hero-content h1 {
+      animation-delay: 0.2s;
+    }
+
+    .hero-content .lead {
+      animation-delay: 0.35s;
+    }
+
+    .hero-content p {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* --------------------
+   SCROLL REVEAL BASE
+-------------------- */
+    .faq-card,
+    .topic-tab,
+    .cta-card,
+    footer {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* --------------------
+   FAQ MICRO MOTION
+-------------------- */
+    .faq-card {
+      will-change: transform;
+    }
+
+    /* --------------------
+   CTA SCALE-IN
+-------------------- */
+    .cta-card {
+      transform: scale(0.96);
+    }
+
+    .cta-card.reveal {
+      transform: scale(1);
+    }
+
+    /* --------------------
+   PARALLAX BASE
+-------------------- */
+    [data-parallax] {
+      will-change: transform;
+    }
+
+    /* --------------------
+   MOBILE TUNING
+-------------------- */
+    @media (max-width: 768px) {
+
+      .faq-card,
+      .topic-tab,
+      .cta-card {
+        transform: translateY(20px);
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- PRELOADER – Only logo with pulse -->
+  <div id="preloader">
+    <img src="ayutara final (1).png" alt="Ayutara" class="loader-logo">
+  </div>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <!-- Logo and Brand -->
+      <a class="navbar-brand" style="gap: 16px;" href="index.html">
+        <div class="logo-icon">
+          <img src="ayutara final (1).png" alt="Ayutara Logo" style="width:100px; height:70px; border-radius: 50px;">
+        </div>
+
+      </a>
+
+      <!-- Mobile Toggle Button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+
+      <!-- Navigation Items -->
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ms-auto">
+          <!-- Home -->
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <!-- About -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="" id="aboutDropdown" role="button" data-bs-toggle="dropdown">
+              About
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="leadership.html">Leadership</a></li>
+            </ul>
+          </li>
+
+          <!-- Tech -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="techDropdown" role="button" data-bs-toggle="dropdown">
+              Technology
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="tech-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="publications.html">Publications</a></li>
+              <li><a class="dropdown-item" href="pipeline.overview.html">Pipeline</a></li>
+              <li><a class="dropdown-item" href="publications.html#milestones">Milestones</a></li>
+            </ul>
+          </li>
+          <!-- Clinical Trials -->
+          <li class="nav-item">
+            <a class="nav-link" href="clinical-trials.overview.html">Clinical Process</a>
+          </li>
+
+          <!-- Investors -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="investorsDropdown" role="button" data-bs-toggle="dropdown">
+              Investors
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="press.html">Press</a></li>
+              <li><a class="dropdown-item" href="events.html">Events</a></li>
+              <li><a class="dropdown-item" href="presentations.html">Presentations</a></li>
+              <li><a class="dropdown-item" href="crowdsourcing.html">Crowd Sourcing</a></li>
+              <li><a class="dropdown-item" href="investor-contacts.html">Investor Contacts</a></li>
+              <li><a class="dropdown-item" href="email-alerts.html">Email Alerts</a></li>
+              <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+            </ul>
+          </li>
+
+          <!-- Contact -->
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================
+     1️⃣ HERO SECTION (FIRST)
+====================================================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="pulse-circle">
+        <i class="bi bi-question-circle"></i>
+      </div>
+      <h1>FAQs</h1>
+      <p class="lead">Frequently asked questions.</p>
+      <p>Get instant clarity on Ayutara’s medical alerts, data privacy, customization, and how we support your practice
+        with evidence-based updates.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================
+     2️⃣ BROWSE BY TOPIC
+====================================================== -->
+  <section class="topics">
+    <div class="container">
+      <h2 class="text-center mb-5 fw-bold">Browse by Topic</h2>
+      <div class="topic-tabs" id="topicTabs">
+        <div class="topic-tab active" data-category="all">All FAQs</div>
+        <div class="topic-tab" data-category="alerts">Technology & Science</div>
+        <div class="topic-tab" data-category="privacy">Clinical & Development</div>
+        <div class="topic-tab" data-category="cme">Contact</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+     FAQ SECTION
+====================================================== -->
+  <section class="faq-section py-5 py-md-5" id="faq">
+    <div class="container">
+      <h2 class="text-center mb-4 mb-md-5 fw-bold">Your Questions, Answered</h2>
+
+      <div class="row g-3 g-md-4 justify-content-center equal-height-row">
+
+        <!-- Single accordion container – spans full width on mobile, splits on lg+ -->
+        <div class="col-12 col-lg-10 col-xl-9">
+          <div class="accordion accordion-flush shadow-sm" id="faqMainAccordion">
+
+            <!-- ================= TECHNOLOGY & SCIENCE ================= -->
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="alerts">
+              <h2 class="accordion-header" id="heading1">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse1">
+                  What are radiopharmaceuticals?
+                </button>
+              </h2>
+              <div id="collapse1" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Radiopharmaceuticals are radioactive compounds designed to target specific disease sites in the body.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="alerts">
+              <h2 class="accordion-header" id="heading2">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse2">
+                  How do radiopharmaceutical therapies work?
+                </button>
+              </h2>
+              <div id="collapse2" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  They deliver radiation directly to cancer cells while limiting exposure to healthy tissue.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="alerts">
+              <h2 class="accordion-header" id="heading3">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse3">
+                  What is radiotheranostics?
+                </button>
+              </h2>
+              <div id="collapse3" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Radiotheranostics combine diagnostic imaging and targeted therapy for personalized cancer care.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="alerts">
+              <h2 class="accordion-header" id="heading4">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse4">
+                  Why is targeted radiation important in cancer treatment?
+                </button>
+              </h2>
+              <div id="collapse4" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  It improves treatment precision and helps reduce unwanted side effects.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="alerts">
+              <h2 class="accordion-header" id="heading5">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse5">
+                  What makes Ayutara’s technology unique?
+                </button>
+              </h2>
+              <div id="collapse5" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Ayutara emphasizes molecular targeting, optimized radiochemistry, and scalable development.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="alerts">
+              <h2 class="accordion-header" id="heading6">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse6">
+                  Does Ayutara develop both diagnostics and therapies?
+                </button>
+              </h2>
+              <div id="collapse6" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Yes, Ayutara integrates diagnostic and therapeutic strategies where applicable.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="alerts">
+              <h2 class="accordion-header" id="heading7">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse7">
+                  Are radioactive cancer treatments safe?
+                </button>
+              </h2>
+              <div id="collapse7" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Safety is evaluated through controlled dosing, rigorous testing, and regulatory oversight.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="alerts">
+              <h2 class="accordion-header" id="heading8">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse8">
+                  Can Ayutara’s technology be used for different cancer types?
+                </button>
+              </h2>
+              <div id="collapse8" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  The platform approach is designed to be adaptable across selected cancer indications.
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= CLINICAL & DEVELOPMENT ================= -->
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="privacy">
+              <h2 class="accordion-header" id="heading9">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse9">
+                  Are Ayutara’s treatments approved for use?
+                </button>
+              </h2>
+              <div id="collapse9" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  No, Ayutara’s therapies are currently under development and not commercially approved.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="privacy">
+              <h2 class="accordion-header" id="heading10">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse10">
+                  What stage of development is Ayutara in?
+                </button>
+              </h2>
+              <div id="collapse10" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Ayutara advances its programs through preclinical and clinical development pathways.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="privacy">
+              <h2 class="accordion-header" id="heading11">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse11">
+                  How long does radiopharmaceutical development take?
+                </button>
+              </h2>
+              <div id="collapse11" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Development timelines vary based on research results and regulatory requirements.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="privacy">
+              <h2 class="accordion-header" id="heading12">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse12">
+                  How does Ayutara test its therapies?
+                </button>
+              </h2>
+              <div id="collapse12" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Through laboratory research, preclinical studies, and regulated clinical trials.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="privacy">
+              <h2 class="accordion-header" id="heading13">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse13">
+                  Who oversees clinical development and safety?
+                </button>
+              </h2>
+              <div id="collapse13" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Development follows regulatory guidelines with independent safety oversight.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="privacy">
+              <h2 class="accordion-header" id="heading14">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse14">
+                  Does Ayutara conduct clinical trials?
+                </button>
+              </h2>
+              <div id="collapse14" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Ayutara plans and supports clinical studies as programs progress.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="privacy">
+              <h2 class="accordion-header" id="heading15">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse15">
+                  How does Ayutara manage radiation safety?
+                </button>
+              </h2>
+              <div id="collapse15" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Radiation handling follows strict safety, compliance, and regulatory standards.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="privacy">
+              <h2 class="accordion-header" id="heading16">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse16">
+                  Will Ayutara share clinical updates publicly?
+                </button>
+              </h2>
+              <div id="collapse16" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Yes, significant milestones are shared through official company channels.
+                </div>
+              </div>
+            </div>
+            <!-- ================= CONTACT ================= -->
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="cme">
+              <h2 class="accordion-header" id="heading17">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse17">
+                  How can I contact Ayutara Therapeutics?
+                </button>
+              </h2>
+              <div id="collapse17" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  You can reach Ayutara Therapeutics through the official contact information provided on the Contact
+                  page.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="cme">
+              <h2 class="accordion-header" id="heading18">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse18">
+                  Who should I contact for investor-related questions?
+
+                </button>
+              </h2>
+              <div id="collapse18" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Investor-related inquiries can be directed to the Ayutara investor relations contact listed on the
+                  website.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="cme">
+              <h2 class="accordion-header" id="heading19">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse19">
+                  How do I reach Ayutara for partnership discussions?
+                </button>
+              </h2>
+              <div id="collapse19" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Partnership and collaboration inquiries can be submitted through the business contact details on the
+                  Contact page.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="cme">
+              <h2 class="accordion-header" id="heading20">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse20">
+                  Where should media inquiries be sent?
+                </button>
+              </h2>
+              <div id="collapse20" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Media and press inquiries should be directed to Ayutara’s designated press contact.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="cme">
+              <h2 class="accordion-header" id="heading21">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse21">
+                  Can I contact Ayutara for general information?
+                </button>
+              </h2>
+              <div id="collapse21" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Yes, general questions about the company can be submitted using the contact information provided.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="cme">
+              <h2 class="accordion-header" id="heading22">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse22">
+                  Does Ayutara respond to all inquiries?
+                </button>
+              </h2>
+              <div id="collapse22" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Ayutara reviews all inquiries and responds where appropriate.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="cme">
+              <h2 class="accordion-header" id="heading23">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse23">
+                  Is there a specific contact for clinical or scientific questions?
+                </button>
+              </h2>
+              <div id="collapse23" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Relevant clinical or scientific inquiries can be routed through the general contact channel.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 rounded-3 mb-3 overflow-hidden" data-category="cme">
+              <h2 class="accordion-header" id="heading24">
+                <button class="accordion-button collapsed fw-semibold py-3 px-4" data-bs-toggle="collapse"
+                  data-bs-target="#collapse24">
+                  How long does it take to receive a response?
+                </button>
+              </h2>
+              <div id="collapse24" class="accordion-collapse collapse">
+                <div class="accordion-body px-4 pb-4 pt-2">
+                  Response times may vary based on the nature of the inquiry.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ======================================================
+     4️⃣ STILL HAVE QUESTIONS (FOURTH)
+====================================================== -->
+    <section class="py-5">
+      <div class="container">
+        <div class="cta-card">
+          <h2>Still Have Questions?</h2>
+          <p>Our medical support team is available 24/7 to assist you.</p>
+          <button class="btn-cta" onclick="location.href='contact.html'">
+            <i class="bi bi-headset"></i> Contact Support
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- SCRIPTS -->
+    <script>
+      // Close all other open accordion items when any button is clicked
+      document.addEventListener('DOMContentLoaded', function () {
+        const allButtons = document.querySelectorAll('.accordion-button');
+
+        allButtons.forEach(button => {
+          button.addEventListener('click', function (e) {
+            // If this button is already collapsed → do nothing (it's being closed)
+            if (!this.classList.contains('collapsed')) return;
+
+            // Close ALL other open items (across both accordions)
+            allButtons.forEach(otherButton => {
+              if (otherButton !== this && !otherButton.classList.contains('collapsed')) {
+                otherButton.classList.add('collapsed');
+
+                const targetId = otherButton.getAttribute('data-bs-target');
+                const targetCollapse = document.querySelector(targetId);
+                if (targetCollapse) {
+                  targetCollapse.classList.remove('show');
+                }
+              }
+            });
+          });
+        });
+      });
+    </script>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 900,
+        once: true,
+        offset: 80,
+        easing: 'ease-out-quart'
+      });
+
+      // Topic tabs active state (kept from your original)
+      document.querySelectorAll('.topic-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+        });
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('#topicTabs .topic-tab');
+        const items = document.querySelectorAll('.accordion-item[data-category]');
+
+        function showCategory(category) {
+          items.forEach(item => {
+            if (category === 'all' || item.dataset.category === category) {
+              item.style.display = '';
+            } else {
+              item.style.display = 'none';
+              // Optional: close any open panels when hiding
+              const collapse = item.querySelector('.accordion-collapse.show');
+              if (collapse) {
+                collapse.classList.remove('show');
+                const btn = item.querySelector('.accordion-button');
+                if (btn) btn.classList.add('collapsed');
+              }
+            }
+          });
+        }
+
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            const category = tab.dataset.category;
+            showCategory(category);
+          });
+        });
+
+        // Start with All selected
+        showCategory('all');
+      });
+    </script>
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-5 mb-lg-0">
+            <div class="footer-logo" style="gap: 16px;">
+              <div class="logo-icon">
+                <img src="ayutara final (1) b.png" alt="Ayutara Logo" style="width:350%; height:250%;">
+              </div>
+
+            </div>
+            <p class="footer-about">Ayutara Therapeutics is dedicated to developing novel, oral small-molecule therapies
+              for chronic inflammatory diseases with significant unmet medical needs.</p>
+            <div class="social-links">
+              <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+              <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-light btn-sm mt-3"
+                onclick="location.href='email-alerts.html#subscribe'">
+                Subscribe
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+            <h5 class="footer-heading">Company</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about-overview.html">About</a></li>
+              <li><a href="tech-overview.html">Technology</a></li>
+              <li><a href="clinical-trials.overview.html">Clinical Process</a></li>
+              <li><a href="investor-contacts.html">Investors</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+            <h5 class="footer-heading">Technology</h5>
+            <ul class="footer-links">
+              <li><a href="tech-overview.html">Overview</a></li>
+              <li><a href="publications.html">Publications</a></li>
+              <li><a href="pipeline.overview.html">Pipeline</a></li>
+              <li><a href="publications.html#milestones">Milestones</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-4">
+            <h5 class="footer-heading">Investors</h5>
+            <ul class="footer-links">
+              <li><a href="press.html">Press</a></li>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="presentations.html">Presentations</a></li>
+              <li><a href="crowdsourcing.html">crowd sourcing</a></li>
+              <li><a href="investor-contacts.html">Investor contact</a></li>
+              <li><a href="email-alerts.html">email alerts</a></li>
+              <li><a href="faqs.html">Faqs</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-4">
+            <h5 class="footer-heading">Corporate Office</h5>
+
+            <p class="mb-1">
+              <strong>Ayutara Therapeutics, Inc.</strong>
+            </p>
+
+            <p class="mb-2">
+              7150 Holland Dr<br>
+              Frisco, TX 75035<br>
+              USA
+            </p>
+
+            <p class="mb-1">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@ayutara.com" style="text-decoration: none; color: ivory;">info@ayutara.com</a>
+            </p>
+
+            <p class="mb-0">
+              <i class="bi bi-briefcase"></i>
+              <a href="mailto:admin@ayutara.com" style="text-decoration: none; color: ivory;">admin@ayutara.com</a>
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 Ayutara Therapeutics. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="/assets/script.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Navbar scroll effect
+      window.addEventListener('scroll', function () {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        navLinks.forEach(link => {
+          if (link.getAttribute('href') === currentPage) {
+            link.classList.add('active');
+
+            const dropdownToggle = link.closest('.dropdown-menu')?.previousElementSibling;
+            if (dropdownToggle) {
+              dropdownToggle.classList.add('active');
+            }
+          }
+        });
+      });
+      // Preloader hide
+      window.addEventListener('load', function () {
+        const preloader = document.getElementById('preloader');
+        setTimeout(() => {
+          preloader.classList.add('hidden');
+          setTimeout(() => preloader.remove(), 600);
+        }, 200);
+      });
+    </script>
+    <script>
+      /* =========================================
+         SCROLL REVEAL — FAQ PAGE
+      ========================================= */
+      const revealItems = document.querySelectorAll(
+        '.topic-tab, .cta-card, footer, .accordion-item'
+      );
+
+      const revealObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      revealItems.forEach(el => revealObserver.observe(el));
+
+      /* =========================================
+         SUBTLE PARALLAX (SAFE)
+      ========================================= */
+      const hero = document.querySelector('.hero');
+      const pulse = document.querySelector('.pulse-circle');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+
+        if (hero) {
+          hero.style.backgroundPositionY = `${y * 0.12}px`;
+        }
+
+        if (pulse) {
+          pulse.style.transform = `translateY(${y * 0.08}px)`;
+        }
+      }, { passive: true });
+      document.addEventListener('DOMContentLoaded', function () {
+        const allButtons = document.querySelectorAll('.accordion-button');
+
+        allButtons.forEach(button => {
+          button.addEventListener('click', function () {
+            // If already open → Bootstrap will close it automatically → we don't block
+            if (!this.classList.contains('collapsed')) return;
+
+            allButtons.forEach(other => {
+              if (other !== this && !other.classList.contains('collapsed')) {
+                other.classList.add('collapsed');
+                const target = document.querySelector(other.getAttribute('data-bs-target'));
+                if (target) target.classList.remove('show');
+              }
+            });
+          });
+        });
+      });
+    </script>
+
+</body>
+
+</html>
